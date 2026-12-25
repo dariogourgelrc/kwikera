@@ -747,7 +747,7 @@ function renderDesconto() {
         </p>
       </div>
 
-      <a href="https://angolapagamentos.com/opcional" class="desconto-btn">
+      <a href="https://pay.kuenha.com/01a2ab96-feda-777f-bcff-abf74ebff0eb" class="desconto-btn">
         ATIVAR CONTA PREMIUM
         ${Icons.arrowRight}
       </a>
