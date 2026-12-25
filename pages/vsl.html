@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vídeo — KWIK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .vsl-cta-delayed {
+      display: none;
+    }
+
+    .vsl-cta-delayed.is-visible {
+      display: inline-flex;
+      animation: ctaFadeIn 0.35s ease-out forwards;
+    }
+
+    @keyframes ctaFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .vsl-chat {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      height: 520px;
+      overflow: hidden;
+      font-family: 'Archivo', sans-serif;
+    }
+
+    .vsl-chat-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #e5e5e5;
+      background: #fff;
+    }
+
+    .vsl-chat-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f0f0f;
+      margin: 0;
+    }
+
+    .vsl-chat-count {
+      font-size: 13px;
+      font-weight: 600;
+      color: #606060;
+    }
+
+    .vsl-chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+
+    .vsl-chat-messages::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .vsl-chat-messages::-webkit-scrollbar-thumb {
+      background: #d4d4d4;
+      border-radius: 99px;
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: chatFadeIn 0.35s ease-out forwards;
+    }
+
+    @keyframes chatFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .chat-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .chat-avatar--brand {
+      background: #0f0f0f;
+      color: #fff;
+      font-size: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .chat-body {
+      font-size: 13px;
+      line-height: 1.4;
+      color: #0f0f0f;
+    }
+
+    .chat-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .chat-author {
+      font-weight: 700;
+      color: #0f0f0f;
+    }
+
+    .chat-author--brand {
+      color: #d90429;
+    }
+
+    .chat-time {
+      font-size: 11px;
+      color: #606060;
+    }
+
+    .chat-text {
+      margin: 0;
+      color: #1f1f1f;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body data-route="/vsl" data-root="../">
+  <div class="vsl-page">
+    <header class="vsl-header">
+      <button class="vsl-icon-button" type="button" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="vsl-brand" href="../index.html" id="vsl-home-link" aria-label="YouTube">
+        <span class="vsl-brand__play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+        </span>
+        <span>YouTube</span>
+      </a>
+      <form class="vsl-search" role="search">
+        <input type="search" aria-label="Pesquisar" placeholder="Pesquisar">
+        <button type="submit" aria-label="Buscar">⌕</button>
+      </form>
+      <div class="vsl-header-actions">
+        <button class="vsl-icon-button vsl-notifications" type="button" aria-label="Notificações">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="vsl-avatar" type="button" aria-label="Conta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="vsl-content">
+      <section class="vsl-main-column" aria-label="Vídeo">
+        <div class="vsl-player-slot" id="vsl-player-slot" aria-label="Vídeo VSL">
+          <vturb-smartplayer id="vid-6b2df1e460b2438b0baa4a87" style="display: block; margin: 0 auto; width: 100%;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
+          <script type="text/javascript">
+            var s = document.createElement("script");
+            s.src = "https://scripts.converteai.net/bf3630c9-077b-4525-a901-f8709f8c309f/players/6b2df1e460b2438b0baa4a87/v4/player.js";
+            s.async = true;
+            document.head.appendChild(s);
+          </script>
+        </div>
+        <a href="https://pay.kuenha.com/01a2ab85-3e9d-725f-8736-0f976f5d5aa0" id="vsl-cta-btn" class="vsl-cta-btn vsl-cta-delayed" target="_blank" rel="noopener noreferrer">
+          <span class="vsl-cta-play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+          </span>
+          RECEBER MEU DINHEIRO AGORA
+        </a>
+        <h1 class="vsl-title">COMO RECEBER O SEU DINHEIRO AGORA — Passo a passo</h1>
+        <div class="vsl-video-meta">
+          <div class="vsl-channel">
+            <span class="vsl-channel-logo">KW</span>
+            <span class="vsl-channel-copy"><strong>KWIK</strong><small>@KWIK</small></span>
+            <button class="vsl-subscribe" type="button">Subscrever</button>
+          </div>
+          <div class="vsl-video-actions">
+            <button type="button" aria-label="Gostei">👍 <span>Gostei</span></button>
+            <button type="button" aria-label="Partilhar">↗ <span>Partilhar</span></button>
+          </div>
+        </div>
+        <div class="vsl-description">
+          <strong>Vídeo passo a passo</strong>
+          <p>Assista ao vídeo para acompanhar as informações apresentadas.</p>
+        </div>
+      </section>
+
+      <aside class="vsl-chat" aria-label="Chat ao vivo">
+        <div class="vsl-chat-header">
+          <h2>Chat ao vivo</h2>
+          <span class="vsl-chat-count" id="vsl-chat-count">0</span>
+        </div>
+        <div class="vsl-chat-messages" id="vsl-chat-messages"></div>
+      </aside>
+    </main>
+  </div>
+  <div id="app"></div>
+  <script src="../js/tracking.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    (function () {
+      // Delay do botão: 3 minutos e 30 segundos = 210 segundos = 210000 ms
+      const CTA_DELAY_SECONDS = 210;
+      const STORAGE_KEY = 'kwik_vsl_cta_unlocked_at';
+      const ctaBtn = document.getElementById('vsl-cta-btn');
+
+      function showCtaButton() {
+        if (!ctaBtn) return;
+        ctaBtn.classList.add('is-visible');
+      }
+
+      function initCtaDelay() {
+        if (!ctaBtn) return;
+
+        // Se o visitante já desbloqueou antes, mantém visível ao recarregar
+        const savedStart = Number(sessionStorage.getItem(STORAGE_KEY));
+        const now = Date.now();
+        let startTime = savedStart;
+
+        if (!startTime || Number.isNaN(startTime)) {
+          startTime = now;
+          sessionStorage.setItem(STORAGE_KEY, String(startTime));
+        }
+
+        const elapsedMs = now - startTime;
+        const remainingMs = CTA_DELAY_SECONDS * 1000 - elapsedMs;
+
+        if (remainingMs <= 0) {
+          showCtaButton();
+          return;
+        }
+
+        setTimeout(showCtaButton, remainingMs);
+
+        // Integração opcional com o player VTurb (se disparar evento de tempo)
+        const player = document.getElementById('vid-6b2df1e460b2438b0baa4a87');
+        if (player) {
+          player.addEventListener('timeupdate', function (event) {
+            const currentTime = event?.detail?.currentTime ?? player.currentTime ?? 0;
+            if (currentTime >= CTA_DELAY_SECONDS) {
+              showCtaButton();
+            }
+          });
+        }
+      }
+
+      initCtaDelay();
+    })();
+  </script>
+  <script>
+    (function () {
+      const chatContainer = document.getElementById('vsl-chat-messages');
+      const chatCount = document.getElementById('vsl-chat-count');
+      if (!chatContainer || !chatCount) return;
+
+      const initialMessages = [
+        {
+          author: 'Mano Bless',
+          initials: 'MB',
+          color: '#b45309',
+          timeAgoSec: 180,
+          text: 'Orhoco não diziam que isso era burla?🤔 Meu amigo me avisou que esse está a pagar ele conseguiu aqui 128mil kz, por enquanto já tirei 35mil aqui🔥'
+        },
+        {
+          author: 'Biatriz Fonseca',
+          initials: 'BF',
+          color: '#7c2d12',
+          timeAgoSec: 120,
+          text: 'boraaa hoje acho que vou fechar 200pau😅 🔥🙏🙏🙏'
+        },
+        {
+          author: 'Meury Bastos',
+          initials: 'MB',
+          color: '#831843',
+          timeAgoSec: 60,
+          text: 'Txee outros estão a ganhar bué, mas ainda só ganhei 18mil, enquanto não fechar 100mil não vou dormir 😅'
+        },
+        {
+          author: 'Evanio da Silva',
+          initials: 'ES',
+          color: '#3f6212',
+          timeAgoSec: 60,
+          text: 'sera que é o João Lourenço está a dar dinheiro para lhe voltarmos?🤔🙏'
+        }
+      ];
+
+      const liveQueue = [
+        {
+          author: 'Luísa Capitango',
+          initials: 'LC',
+          color: '#1e3a8a',
+          delayMs: 2500,
+          text: 'Caiu na minha conta agora!!! 🎉🎉🎉'
+        },
+        {
+          author: 'KWIK',
+          isBrand: true,
+          delayMs: 3200,
+          text: 'Parabéns Luísa!! 🎉 Era só seguir o passo a passo ❤️'
+        },
+        {
+          author: 'Manuel Fernando',
+          initials: 'MF',
+          color: '#0f766e',
+          delayMs: 3800,
+          text: 'Estou a tremer aqui, recebi 80.000 Kz 😭'
+        },
+        {
+          author: 'Ana Paula',
+          initials: 'AP',
+          color: '#9a3412',
+          delayMs: 4200,
+          text: 'Não acredito que é real... mas é real'
+        },
+        {
+          author: 'Domingos Pedro',
+          initials: 'DP',
+          color: '#4338ca',
+          delayMs: 5000,
+          text: 'Acabei de seguir o passo a passo e já caiu 45mil na conta 🙌🔥'
+        },
+        {
+          author: 'Cláudia Mendes',
+          initials: 'CM',
+          color: '#be185d',
+          delayMs: 4500,
+          text: 'Meu marido não acreditava, agora está a fazer também 😂'
+        },
+        {
+          author: 'KWIK',
+          isBrand: true,
+          delayMs: 4000,
+          text: 'Continuem a assistir até o final para não perder nenhum passo! ✅'
+        }
+      ];
+
+      const renderedMessages = [];
+      let totalCount = 50;
+
+      function formatTime(createdAt) {
+        const diffSec = Math.max(0, Math.floor((Date.now() - createdAt) / 1000));
+        if (diffSec < 60) return `${diffSec}s`;
+        const mins = Math.floor(diffSec / 60);
+        return `há ${mins} min`;
+      }
+
+      function addMessage(msg, timeAgoSec = 0) {
+        const createdAt = Date.now() - timeAgoSec * 1000;
+        const item = document.createElement('div');
+        item.className = 'chat-item';
+
+        const avatar = document.createElement('div');
+        if (msg.isBrand) {
+          avatar.className = 'chat-avatar chat-avatar--brand';
+          avatar.textContent = 'KWIK';
+        } else {
+          avatar.className = 'chat-avatar';
+          avatar.style.background = msg.color || '#334155';
+          avatar.textContent = msg.initials || msg.author.slice(0, 2).toUpperCase();
+        }
+
+        const body = document.createElement('div');
+        body.className = 'chat-body';
+
+        const meta = document.createElement('div');
+        meta.className = 'chat-meta';
+
+        const author = document.createElement('span');
+        author.className = msg.isBrand ? 'chat-author chat-author--brand' : 'chat-author';
+        author.textContent = msg.author;
+
+        const time = document.createElement('span');
+        time.className = 'chat-time';
+        time.textContent = formatTime(createdAt);
+
+        const text = document.createElement('p');
+        text.className = 'chat-text';
+        text.textContent = msg.text;
+
+        meta.append(author, time);
+        body.append(meta, text);
+        item.append(avatar, body);
+        chatContainer.appendChild(item);
+
+        renderedMessages.push({ timeEl: time, createdAt });
+        totalCount += 1;
+        chatCount.textContent = totalCount;
+
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+      }
+
+      initialMessages.forEach((msg) => addMessage(msg, msg.timeAgoSec));
+
+      let index = 0;
+      function pushNextLiveMessage() {
+        if (index >= liveQueue.length) return;
+        const next = liveQueue[index];
+        index += 1;
+        setTimeout(() => {
+          addMessage(next, 0);
+          pushNextLiveMessage();
+        }, next.delayMs);
+      }
+      pushNextLiveMessage();
+
+      setInterval(() => {
+        renderedMessages.forEach((entry) => {
+          entry.timeEl.textContent = formatTime(entry.createdAt);
+        });
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
